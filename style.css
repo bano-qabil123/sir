@@ -1,0 +1,166 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root {
+  --primary: #0061ff;
+  --primary-glow: #60efff;
+  --accent: #8b5cf6;
+  --border: #222226;
+  --panel: rgba(14, 14, 17, 0.65);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  scrollbar-width: thin;
+  scrollbar-color: #333 transparent;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', sans-serif;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #555; }
+.custom-scrollbar::-webkit-scrollbar-track { margin-block: 4px;}
+
+.ambient-light {
+    position: absolute;
+    width: 60vw;
+    height: 60vw;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.15;
+    z-index: -1;
+    animation: drift 20s ease-in-out infinite alternate;
+}
+.light-blue { top: -15vw; left: -15vw; background: var(--primary); }
+.light-purple { bottom: -15vw; right: -15vw; background: var(--accent); animation-delay: -10s; }
+
+.bg-grid {
+    position: absolute;
+    inset: 0;
+    background-size: 50px 50px;
+    background-image: 
+      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+}
+
+@keyframes drift {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(8vw, 8vw) scale(1.1); }
+}
+
+.view-section {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.view-section.active {
+    display: block;
+    opacity: 1;
+    animation: enterView 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes enterView {
+    0% { opacity: 0; transform: translateY(15px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.glass-panel {
+    background: var(--panel);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--border);
+    box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+}
+
+.input-pro {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid var(--border);
+    color: #f4f4f5;
+    transition: all 0.2s;
+}
+.input-pro:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(0, 97, 255, 0.2);
+    background: rgba(0,0,0,0.6);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-glow) 100%);
+    color: #000;
+    font-weight: 700;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 25px -5px rgba(0, 97, 255, 0.5);
+}
+
+.toast-hidden {
+    opacity: 0;
+    transform: translateX(100%) scale(0.9);
+    pointer-events: none;
+}
+
+.id-card-wrap {
+    perspective: 1000px;
+    width: 320px;
+    height: 480px;
+}
+.id-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transform-style: preserve-3d;
+    cursor: pointer;
+}
+.id-card-wrap:hover .id-card-inner, .id-card-inner.flipped {
+    transform: rotateY(180deg);
+}
+.id-card-front, .id-card-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.15);
+}
+.id-card-front {
+    background: linear-gradient(145deg, #131316 0%, #050505 100%);
+}
+.id-card-back {
+    background: linear-gradient(145deg, #050505 0%, #131316 100%);
+    transform: rotateY(180deg);
+}
+
+.pattern-overlay {
+    background-image: radial-gradient(rgba(255,255,255,0.2) 1px, transparent 1px);
+    background-size: 10px 10px;
+}
+
+.stat-card {
+    transition: transform 0.3s;
+}
+.stat-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255,255,255,0.1);
+}
+
+@keyframes shake {
+    10%, 90% { transform: translate3d(-1px, 0, 0); }
+    20%, 80% { transform: translate3d(2px, 0, 0); }
+    30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+    40%, 60% { transform: translate3d(4px, 0, 0); }
+}
+.animate-shake {
+    animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+}
